@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Draws the store covers with the game's own artwork. cover(width, height, withLogo) returns a canvas. -->
+<meta charset="utf-8"><title>Wooloop covers</title>
+<script src="../src/art.js"></script>
+<script>
+function cover(w, h, withLogo) {
+  const k = Math.min(w, h) / 800, W = w / k, H = h / k, tall = H > W, wide = W > H;
+  const c = makeCanvas(w, h), g = c.getContext('2d');
+  // Overscan so the stitched border stays out of frame.
+  g.drawImage(makeFabric(W + 60, H + 60, k, 0), -30 * k, -30 * k);
+  g.scale(k, k);
+  const cx = wide ? W * .5 : W / 2, cy = withLogo ? (tall ? H * .64 : H * .67) : H * .5;
+  const R = withLogo ? (tall ? 270 : 205) : 285, rx = wide ? R * 1.9 : R * 1.12, z = R / 100;
+  const ring = [];
+  for (let i = 0; i <= 60; i++) { const a = -.35 + i / 60 * 5.75; ring.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * R }); }
+  g.save(); strokeYarn(g, smoothPath(ring), 20); g.restore();
+  const group = wide ? [[-1.25, .1, 2], [-.66, -.3, 0], [-.55, .42, 1], [0, .02, 3], [.6, -.3, 2], [.62, .42, 0], [1.2, .08, 1]]
+    : [[-.5, -.32, 2], [.42, -.38, 0], [0, .08, 3], [-.52, .45, 1], [.5, .42, 2]];
+  for (const [x, y, kind] of group) drawPompom(g, cx + x * R, cy + y * R, kind, z * .95, x * .15);
+  const end = ring[ring.length - 1];
+  drawBall(g, end.x, end.y, R * .3, .6);
+  if (wide) { drawPompom(g, W * .08, H * .3, 1, 1.7, -.2); drawScissors(g, W * .91, H * .32, 2.5, .4, 2.6); }
+  else drawScissors(g, W * .86, H * .9, -2.3, .4, 2.3);
+  if (withLogo) {
+    const lw = wide ? 860 : 660, s = lw / 815, p = new Path2D(LOGO);
+    g.translate((W - lw) / 2, wide ? 75 : tall ? 130 : 55); g.scale(s, s); g.lineCap = g.lineJoin = 'round';
+    for (const [color, width, y] of [['#0f1a3d', 44, 7], [INK, 40, 0], ['#fff6e9', 24, 0]]) { g.save(); g.translate(0, y); g.strokeStyle = color; g.lineWidth = width; g.stroke(p); g.restore(); }
+    g.strokeStyle = THREAD; g.lineWidth = 5; g.setLineDash([13, 17]); g.stroke(p);
+  }
+  return c;
+}
+</script>
