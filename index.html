@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wooloop</title>
+<link rel="stylesheet" href="style.css">
+<!--PORTAL-->
+</head>
+<body>
+<svg hidden><symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#a86a00"/><circle cx="12" cy="12" r="9.5" fill="#ffd65c"/><circle cx="12" cy="12" r="6.5" fill="#f2b52e"/><g fill="#6b4300"><circle cx="9.8" cy="9.8" r="1.4"/><circle cx="14.2" cy="9.8" r="1.4"/><circle cx="9.8" cy="14.2" r="1.4"/><circle cx="14.2" cy="14.2" r="1.4"/></g></symbol></svg>
+<canvas id="game" aria-label="Wooloop playing field"></canvas>
+
+<div id="hud" hidden>
+  <div id="score">0</div>
+  <div class="tools">
+    <button id="mute" class="tool" aria-label="Sound" aria-pressed="true"></button>
+    <button id="pause" class="tool" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+</div>
+
+<main id="title" class="screen">
+  <h1><span class="sr">Wooloop</span><svg id="logo" viewBox="-15 -45 840 300" aria-hidden="true"></svg></h1>
+  <p>Roll your yarn in a loop around the pompoms.<br>The more you catch at once, the more they score.</p>
+  <div class="row">
+    <button id="play" class="patch" disabled>Loading</button>
+    <button id="titleShop" class="patch plain" hidden>Shop</button>
+  </div>
+  <p class="best" id="titleBest"></p>
+</main>
+
+<section id="paused" class="screen dim" hidden>
+  <h2>Paused</h2>
+  <button id="resume" class="patch">Keep rolling</button>
+</section>
+
+<section id="over" class="screen dim" hidden>
+  <h2>Out of yarn</h2>
+  <div id="final">0</div>
+  <p id="stats"></p>
+  <p id="earned"></p>
+  <div class="row">
+    <button id="again" class="patch">Play again</button>
+    <button id="overShop" class="patch plain">Shop</button>
+  </div>
+</section>
+
+<section id="shop" class="screen" aria-labelledby="shopName" hidden>
+  <div class="sheet">
+    <header>
+      <h2 id="shopName">Shop</h2>
+      <div id="wallet" role="status"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><use href="#coin"/></svg><span></span></div>
+      <button id="back" class="patch plain small">Back</button>
+    </header>
+    <h3>Yarn</h3>
+    <div id="skins"></div>
+    <h3>Upgrades</h3>
+    <div id="upgrades"></div>
+  </div>
+</section>
+
+<script src="loop.js"></script>
+<script src="art.js"></script>
+<script src="progress.js"></script>
+<script src="portal.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
